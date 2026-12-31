@@ -33,7 +33,7 @@ function pat(t,c){c=c||TH.acc;let g='';const P=TH.pattern;
  else {for(let k=0;k<22;k++){const x=R(k,5)*1080,y=((R(k,6)*1920+t*40*(1+R(k,7)))%1920);g+=`<rect x="${x}" y="${y}" width="16" height="16" rx="3" fill="${[TH.acc,TH.ok,TH.ink][k%3]}" opacity=".18" transform="rotate(${t*60+k*20} ${x+8} ${y+8})"/>`;}}
  return g;}
 function wt(seg,word,n=0){const c=W.filter(x=>x.seg===seg&&x.w.toLowerCase().replace(/[^a-z0-9]/g,'').startsWith(word));return (c[n]||c[0]).t;}
-const S={hook:0,keys:wt('keys',CFG.prob.w[0])-.1,fog:wt('fog',CFG.fog.w0)-.12,habit:wt('habit','thats')-.1,tab:wt('tab','just')-.1,ing:wt('ing','made')-.1,sup:wt('sup','made')-.1,clean:wt('clean','non')-.1,guar:wt('guar','plus')-.1,cta:wt('cta','to')-.15,END:36.5};
+const S={hook:0,keys:wt('keys',CFG.prob.w[0])-.1,fog:wt('fog',CFG.fog.w0)-.12,habit:wt('habit','thats')-.1,tab:wt('tab','just')-.1,ing:wt('ing','made')-.1,sup:wt('sup','made')-.1,clean:wt('clean','non')-.1,guar:wt('guar','plus')-.1,cta:wt('cta','for')-.15,END:36.5};
 
 /* ---------- text ---------- */
 const TX={};
@@ -236,8 +236,8 @@ document.fonts.ready.then(()=>{
  txt('t8',[['Made to support']],`${H1}font-size:80px;top:860px`);
  ['Memory','Focus','Clarity'].forEach((n,i)=>pill('s'+i,n,`font-size:76px;color:${[TH.acc,TH.ink,TH.ok][i]};background:transparent;font-weight:800`));
  ['Non-GMO','Stimulant Free','Not Habit Forming'].forEach((n,i)=>pill('c'+i,n,`font-size:40px;color:#fff;background:${TH.ok};padding:12px 30px;`));
- if(CFG.fmt==='169'){txt('tcl',[['Non-GMO'],['Stimulant Free',`color:${TH.ok}`],['Not Habit Forming']],`${H1}top:600px`);txt('tct',[['Check the link in'],['description or bio',`color:${OR}`]],`${H1}top:700px`);}
+ if(CFG.fmt==='169'){txt('tcl',[['Non-GMO'],['Stimulant Free',`color:${TH.ok}`],['Not Habit Forming']],`${H1}top:600px`);txt('tct',[['Check description'],['and bio for more info',`color:${OR}`]],`${H1}top:700px`);}
  txt('t9',[['60-Day'],['Money-Back Guarantee',`color:${OR};font-size:80px`]],`${H1}top:230px`);
- pill('btn',`Check description or bio`,`font-size:60px;font-weight:800;color:#fff;background:${OR};padding:34px 70px;box-shadow:0 18px 40px rgba(0,0,0,.25)`);
+ pill('btn',`Check description & bio`,`font-size:60px;font-weight:800;color:#fff;background:${OR};padding:34px 70px;box-shadow:0 18px 40px rgba(0,0,0,.25)`);
  window.seek(0);window.ready=true;});
 </script></body></html>

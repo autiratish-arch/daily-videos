@@ -28,7 +28,7 @@ FIXED = [("tab", "Just one tablet a day."),
  ("sup", "Made to support memory, focus, and mental clarity."),
  ("clean", "Non GMO. Stimulant free. And not habit forming."),
  ("guar", "Plus, it comes with a sixty day money back guarantee."),
- ("cta", "To learn more, check the link in the description, or in bio.")]
+ ("cta", "For more info, check the description and bio.")]
 
 CTA_SCENE = dict(id='cta', line="Want more brain tips? Check the description and bio, for more info.", t=["Want more brain tips?"], w=["want"], top=300, code="")
 
