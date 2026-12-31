@@ -1,5 +1,14 @@
 # Daily video pipeline
 
+**Daily mode (default since 31-Dec-2026): brain-health EDUCATION videos, not product ads.**
+Every day a different brain-health topic/angle (sleep, food, movement, focus tricks, memory techniques, stress, hydration, learning,
+brain facts, myths, tiny stories, morning/evening routines). No product, no bottle, no ingredients pitch.
+The ONLY thing common to every video is the fixed ending: voice "Want more brain tips? Check the description and bio, for more info."
++ button "Check description & bio" (built into film_edu.html, added automatically).
+Script = `--script today.json` with a `scenes` list (3-5 scenes), see `example_edu.json`. Each scene: id, line (voice), t (1-3 headline
+lines), w (first spoken word for each headline line, in order), optional top (headline y, default 230), code (JS returning SVG 1080x1920;
+H helpers incl. brain(x,y,scale,t,glow,dull), wt(sceneId,word), spring, out, io, cl, lerp, mix, tint, qmark, cloud, R, ACC, DEEP, OK, INK, TH).
+
 Builds one product short per day in two formats (9:16 and 16:9).
 Every date gets a different hook script, colour theme, font pair, background pattern and title.
 

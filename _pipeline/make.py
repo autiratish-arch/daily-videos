@@ -30,6 +30,8 @@ FIXED = [("tab", "Just one tablet a day."),
  ("guar", "Plus, it comes with a sixty day money back guarantee."),
  ("cta", "To learn more, check the link in the description, or in bio.")]
 
+CTA_SCENE = dict(id='cta', line="Want more brain tips? Check the description and bio, for more info.", t=["Want more brain tips?"], w=["want"], top=300, code="")
+
 def th(name, bgA, bgB, acc, deep, ink, ok, pattern, dark=False):
     def mix(a, b, p):
         A = [int(a[i:i+2], 16) for i in (1, 3, 5)]; B = [int(b[i:i+2], 16) for i in (1, 3, 5)]
@@ -86,7 +88,7 @@ def run(cmd, **kw):
     print('+', ' '.join(map(str, cmd)) if isinstance(cmd, list) else cmd, flush=True)
     subprocess.run(cmd, check=True, **kw)
 
-def sfx_and_mix(work, T, words):
+def sfx_and_mix(work, T, words, cfg):
     import numpy as np, soundfile as sf
     SR = 48000; N = int(SR * T); rng = np.random.default_rng(int(T * 100)); sfx = np.zeros(N)
     def wt(seg, w):
@@ -112,6 +114,9 @@ def sfx_and_mix(work, T, words):
     for w in ['saffron', 'olive', 'ceylon', 'sicilian']: add(wt('ing', w), pop(650), .3)
     for w in ['memory', 'focus', 'clarity']: add(wt('sup', w), pop(800), .3)
     for w in ['non', 'stimulant', 'habit']: add(wt('clean', w), pop(700), .3)
+    for s in cfg.get('scenes', []):
+        for w in s.get('w', [])[1:]: add(wt(s['id'], w), pop(750), .3)
+    add(wt('cta', 'check'), pop(1000), .35)
     g = wt('guar', 'sixty'); add(g + .25 if g else None, thud(), .7); l = wt('cta', 'check'); add(l + .1 if l else None, pop(1000), .35)
     sfx /= max(1, np.abs(sfx).max()); sf.write(work / 'out/sfx.wav', (sfx * .6).astype(np.float32), SR)
     run([PY, str(HERE / 'music.py'), str(T), '2.8'], cwd=work)
@@ -149,6 +154,9 @@ def main():
         L = dict(lines); L['hook'] = cfg['hook']['line']; L['keys'] = cfg['prob']['line']; L['fog'] = cfg['fog']['line']
         if 'habit' in sc: L['habit'] = sc['habit']
         lines = [(k, L[k]) for k, _ in lines]
+        if sc.get('scenes'):  # education / free mode: fully custom scenes + fixed CTA
+            cfg['scenes'] = sc['scenes'] + [CTA_SCENE]
+            lines = [(s['id'], s['line']) for s in cfg['scenes']]
     work = Path(a.work) / a.date; shutil.rmtree(work, ignore_errors=True); (work / 'vo').mkdir(parents=True); (work / 'out').mkdir()
     for x in ['fonts', 'bottle_hd.png']: os.symlink(HERE / x, work / x)
     json.dump(lines, open(work / 'lines.json', 'w'))
@@ -159,7 +167,8 @@ def main():
     words = json.load(open(work / 'vo/words.json'))
     import soundfile as sf
     T = round(sf.info(str(work / 'vo/voice_raw.wav')).duration + 3.0, 2)
-    tpl = open(HERE / 'film_tpl.html').read().replace('__WORDS__', json.dumps(words))
+    tplname = 'film_edu.html' if cfg.get('scenes') else 'film_tpl.html'
+    tpl = open(HERE / tplname).read().replace('__WORDS__', json.dumps(words))
     for fmt in ['916', '169']:
         c = dict(cfg, fmt=fmt)
         open(work / f'film_{fmt}.html', 'w').write(tpl.replace('__CFG__', json.dumps(c)))
@@ -167,10 +176,10 @@ def main():
         for fmt in ['916', '169']:
             W, H = (1080, 1920) if fmt == '916' else (1920, 1080)
             env = dict(os.environ, WORK=str(work), FILM=f'film_{fmt}.html', T=str(T), W=str(W), H=str(H))
-            run([PY, str(HERE / 'render.py'), 'probe'] + [str(x) for x in [1.0, 2.6, 4.5, 6, 8, 11, 13.5, 17, 22, 26, 30, T - 2]], env=env)
+            run([PY, str(HERE / 'render.py'), 'probe'] + [f'{T*f:.2f}' for f in [.03,.08,.14,.2,.27,.35,.45,.55,.65,.75,.86,.95]], env=env)
             shutil.move(str(work / 'probe/sheet.png'), str(work / f'probe_{fmt}.png'))
         print('PROBES', work / 'probe_916.png', work / 'probe_169.png'); return
-    sfx_and_mix(work, T, words)
+    sfx_and_mix(work, T, words, cfg)
     outs = {}
     for fmt in ['916', '169']:
         render(work, fmt, T)
@@ -183,7 +192,7 @@ def main():
     res = dict(date=a.date, title=title, theme=cfg['theme']['name'], file_9x16=outs['916'], file_16x9=outs['169'])
     json.dump(res, open(work / 'result.json', 'w'), indent=1)
     with open(HERE / 'history.jsonl', 'a') as h:
-        h.write(json.dumps(dict(date=a.date, style=a.style, title=title, theme=cfg['theme']['name'], hook=cfg['hook']['line'], prob=cfg['prob']['line'], fog=cfg['fog']['line'])) + '\n')
+        h.write(json.dumps(dict(date=a.date, style=a.style, title=title, theme=cfg['theme']['name'], hook=cfg['hook']['line'], prob=cfg['prob']['line'], fog=cfg['fog']['line'], scenes=[s['line'] for s in cfg.get('scenes', [])])) + '\n')
     print('RESULT', json.dumps(res))
 
 if __name__ == '__main__':
