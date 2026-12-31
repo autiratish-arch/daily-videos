@@ -1,0 +1,15 @@
+{
+ "title": "Opened the Fridge and Forgot Why? | One Simple Daily Habit",
+ "hook": {
+  "line": "Opened the fridge, and forgot what you wanted?",
+  "t": ["Opened the fridge,", "and forgot what you wanted?"],
+  "w": ["opened", "and"],
+  "code": "const p=H.spring(u,1.8,.65),open=H.out((u-.3)/.6);let g=`<g transform=\"translate(540 1150) scale(${p})\"><rect x=\"-260\" y=\"-480\" width=\"520\" height=\"960\" rx=\"40\" fill=\"#E9EEF3\" stroke=\"${H.INK}\" stroke-width=\"8\"/>`;[-300,-60,180].forEach((y,i)=>{g+=`<rect x=\"-220\" y=\"${y}\" width=\"440\" height=\"14\" rx=\"7\" fill=\"#C9D1DA\"/>`;});g+=`<rect x=\"-180\" y=\"-410\" width=\"90\" height=\"110\" rx=\"14\" fill=\"${H.tint(H.ACC,.3)}\"/><circle cx=\"60\" cy=\"-350\" r=\"50\" fill=\"${H.OK}\"/><rect x=\"-160\" y=\"-170\" width=\"140\" height=\"110\" rx=\"16\" fill=\"#F2C744\"/><rect x=\"40\" y=\"-190\" width=\"70\" height=\"130\" rx=\"10\" fill=\"${H.DEEP}\" opacity=\".8\"/>`;g+=`<g transform=\"translate(260 -480) scale(${1-open*.85} 1)\"><rect x=\"-520\" y=\"0\" width=\"520\" height=\"960\" rx=\"40\" fill=\"${H.tint(H.ACC,.75)}\" stroke=\"${H.INK}\" stroke-width=\"8\"/></g></g>`;[[200,700,1.5],[880,780,1.8],[870,1660,2.1]].forEach(([x,y,tt],i)=>{const q=H.spring(t-tt,2.4,.5);g+=H.qmark(x,y+Math.sin(t*3+i)*10,q*(i?0.8:1),H.cl((t-tt)/.1));});return g;"
+ },
+ "prob": {
+  "line": "Searching for the right word mid sentence? Blanking on a password you use every day?",
+  "t": ["Lost for words?", "Password gone blank?"],
+  "w": ["searching", "blanking"],
+  "code": "const p=H.spring(u,2,.6);let g=`<g transform=\"translate(540 980) scale(${p})\"><rect x=\"-340\" y=\"-170\" width=\"680\" height=\"300\" rx=\"60\" fill=\"#fff\" stroke=\"${H.INK}\" stroke-width=\"7\"/><path d=\"M-120 130 l-40 80 l110 -80z\" fill=\"#fff\" stroke=\"${H.INK}\" stroke-width=\"7\" stroke-linejoin=\"round\"/>`;[0,1,2].forEach(i=>{const b=Math.max(0,Math.sin(t*6-i*.8));g+=`<circle cx=\"${-90+i*90}\" cy=\"${-20-b*20}\" r=\"26\" fill=\"${H.ACC}\" opacity=\"${.4+.6*b}\"/>`;});g+=`</g>`;const p2=H.spring(t-H.W2,2,.6);g+=`<g transform=\"translate(540 1500) scale(${p2})\"><rect x=\"-320\" y=\"-130\" width=\"640\" height=\"260\" rx=\"30\" fill=\"${H.DEEP}\"/><rect x=\"-270\" y=\"-40\" width=\"420\" height=\"90\" rx=\"16\" fill=\"#fff\"/>${[0,1,2,3,4].map(i=>`<circle cx=\"${-230+i*60}\" cy=\"5\" r=\"14\" fill=\"${H.INK}\" opacity=\"${(t*3+i)%5<1?0.2:1}\"/>`).join('')}<rect x=\"180\" y=\"-40\" width=\"90\" height=\"90\" rx=\"16\" fill=\"#D9452B\"/><path d=\"M205 -15 l40 40 M245 -15 l-40 40\" stroke=\"#fff\" stroke-width=\"10\" stroke-linecap=\"round\"/></g>`;return g;"
+ }
+}
