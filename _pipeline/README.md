@@ -50,3 +50,13 @@ Use these ideas to vary the scripts. Facts below are what the seller states; kee
 - The customer testimonials or the "prosecutor" story. They are not verifiable.
 - Prices, "limited supply" or countdown urgency, and income claims.
 - The words cure, treat, prevent, disease, diagnose.
+
+## Platform rules (YouTube / Google, Facebook, Instagram) - follow every day
+- **Meta (Facebook + Instagram) personal attributes:** never say or imply that the viewer has a health condition. Do not use "you/your" together with a memory, focus or brain problem.
+  - Bad: "Do you forget things?", "Your brain fog...", "Struggling with your memory?"
+  - Good: "We have all walked into a room and forgot why.", "Brain fog can make simple days feel hard.", "Keys go missing again."
+- **No negative self-perception:** no shaming, no "you're getting old", no scary before/after.
+- **No medical claims:** never say a disease name, or cure, treat, prevent, reverse, heal or diagnose. Only "made to support memory, focus and clarity". No study numbers. No fake or unverifiable testimonials or doctors.
+- **No misleading urgency or prices:** no "only today", countdowns, prices or income claims.
+- **Titles follow the same rules:** use universal or third-person wording, not "you/your + problem".
+- **Ads:** Meta requires supplement ads to target ages 18+. Google healthcare policies apply to YouTube ads.

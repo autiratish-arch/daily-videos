@@ -9,17 +9,17 @@ HERE = Path(__file__).resolve().parent
 PY = sys.executable
 
 HOOKS = [
- dict(scene='door', line="Ever walked into a room, and forgot why?", t=["Walked into a room,", "and forgot why?"], w=["ever", "and"]),
- dict(scene='page', line="Reading the same line, again and again?", t=["Reading the same line", "again and again?"], w=["reading", "again"]),
- dict(scene='phone', line="Opened your phone, and forgot what for?", t=["Opened your phone,", "and forgot what for?"], w=["opened", "and"]),
+ dict(scene='door', line="We have all walked into a room, and forgot why.", t=["Walked into a room,", "and forgot why?"], w=["walked", "and"]),
+ dict(scene='page', line="Reading the same line, again and again.", t=["Reading the same line", "again and again?"], w=["reading", "again"]),
+ dict(scene='phone', line="Opened the phone, and forgot what for.", t=["Opened the phone,", "and forgot what for?"], w=["opened", "and"]),
 ]
 PROBS = [
- dict(scene='keys', line="Lost your keys again? Forgot a name you know so well?", t=["Lost your keys?", "Forgot a name?"], w=["lost", "forgot"]),
- dict(scene='work', line="Losing focus in the middle of work? Forgetting what you planned to do?", t=["Losing focus?", "Forgot the plan?"], w=["losing", "forgetting"]),
+ dict(scene='keys', line="Keys go missing again. A familiar name slips away.", t=["Keys missing again?", "A name slips away?"], w=["keys", "familiar"]),
+ dict(scene='work', line="Focus drifts in the middle of work. Plans slip away.", t=["Focus drifting?", "Plans slipping away?"], w=["focus", "plans"]),
 ]
 FOGS = [
  dict(line="Brain fog can make simple days feel hard.", t=["Brain fog?", "Simple days feel hard."], w0="brain", w=["brain", "simple"]),
- dict(line="When your mind feels cloudy, even small tasks feel heavy.", t=["Cloudy mind?", "Small tasks feel heavy."], w0="when", w=["cloudy", "small"]),
+ dict(line="When the mind feels cloudy, even small tasks feel heavy.", t=["Cloudy mind?", "Small tasks feel heavy."], w0="when", w=["cloudy", "small"]),
 ]
 HABITS = ["That's why more people are adding one simple habit for brain health.",
           "That's why many people are adding one simple habit for brain health."]
@@ -60,11 +60,11 @@ FONTS = [  # (headline file, body family, headline px, uppercase)
  ('montserrat-latin-800-normal', 'nunito', 88, False),
 ]
 TITLES = {
- 'door': ["Walked Into a Room and Forgot Why?", "Forgot Why You Walked In? Watch This", "That 'Why Am I Here?' Moment"],
- 'page': ["Reading the Same Line Twice?", "Can't Focus While Reading? Watch This", "Read It Again... and Again?"],
- 'phone': ["Opened Your Phone and Forgot Why?", "Phone in Hand, Mind Gone Blank?", "Unlocked Your Phone... Then What?"],
+ 'door': ["Walked Into a Room and Forgot Why?", "Forgot Why We Walked In? Watch This", "That 'Why Am I Here?' Moment"],
+ 'page': ["Reading the Same Line Twice?", "Same Line, Again and Again? Watch This", "Read It Again... and Again?"],
+ 'phone': ["Opened the Phone and Forgot Why?", "Phone in Hand, Mind Gone Blank?", "Unlocked Your Phone... Then What?"],
 }
-TAILS = ["One Simple Daily Habit", "A Simple Brain Health Habit", "Support Your Focus Daily", "For Memory, Focus and Clarity"]
+TAILS = ["One Simple Daily Habit", "A Simple Brain Health Habit", "Daily Focus Support", "For Memory, Focus and Clarity"]
 
 def slugify(title):
     s = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
