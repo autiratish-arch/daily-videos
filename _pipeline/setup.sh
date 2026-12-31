@@ -20,3 +20,9 @@ asyncio.run(t()); print("chromium ok")
 EOF
 which ffmpeg >/dev/null && echo "ffmpeg ok"
 echo "MODELS=$M ready"
+# Chatterbox voice cloning (10 affiliate voices) in its own venv
+CB=${CB_VENV:-$HOME/cbv}
+if [ ! -x "$CB/bin/python" ] || ! "$CB/bin/python" -c "import chatterbox, perth; assert perth.PerthImplicitWatermarker" 2>/dev/null; then
+  python3 -m venv "$CB" && "$CB/bin/pip" install -q chatterbox-tts "setuptools<81" || echo "chatterbox install failed (Kokoro fallback will be used)"
+fi
+echo "CB_PY=$CB/bin/python"

@@ -69,3 +69,8 @@ Use these ideas to vary the scripts. Facts below are what the seller states; kee
 - **No misleading urgency or prices:** no "only today", countdowns, prices or income claims.
 - **Titles follow the same rules:** use universal or third-person wording, not "you/your + problem".
 - **Ads:** Meta requires supplement ads to target ages 18+. Google healthcare policies apply to YouTube ads.
+
+## Voices (10-day cycle)
+Voice-over uses the 10 affiliate voices from the private repo `autiratish-arch/apni-awaaz` (`affiliate-voices/*.wav`), cloned with Chatterbox (`tts_cb.py`, exaggeration 0.5, cfg 0.3, atempo 1.1).
+Order: Aoede, Callirrhoe, Charon, Fenrir, Gacrux, Kore, Leda, Orus, Puck, Zephyr - one per day by date, then the cycle repeats.
+Run with `VOICES_DIR=/home/claude/apni-awaaz/affiliate-voices CB_PY=$HOME/cbv/bin/python`. If Chatterbox fails, make.py falls back to Kokoro am_michael and logs `VOICE kokoro:am_michael`.

@@ -61,6 +61,8 @@ FONTS = [  # (headline file, body family, headline px, uppercase)
  ('lora-latin-700-normal', 'poppins', 96, False),
  ('montserrat-latin-800-normal', 'nunito', 88, False),
 ]
+VOICES = ['Aoede', 'Callirrhoe', 'Charon', 'Fenrir', 'Gacrux', 'Kore', 'Leda', 'Orus', 'Puck', 'Zephyr']  # cycles every 10 days
+
 TITLES = {
  'door': ["Walked Into a Room and Forgot Why?", "Forgot Why We Walked In? Watch This", "That 'Why Am I Here?' Moment"],
  'page': ["Reading the Same Line Twice?", "Same Line, Again and Again? Watch This", "Read It Again... and Again?"],
@@ -140,6 +142,7 @@ def main():
     ap.add_argument('--work', default='/tmp/dailyvid')
     ap.add_argument('--script', help='JSON file with a fresh script: {title, hook:{line,t,w,code}, prob:{line,t,w,code}, fog?, habit?}')
     ap.add_argument('--style', default='problem-solution', help='script style used today (logged to history)')
+    ap.add_argument('--voice', help='one of VOICES, or kokoro; default = 10-day cycle by date')
     ap.add_argument('--probe', action='store_true', help='only render preview stills')
     a = ap.parse_args()
     date = datetime.date.fromisoformat(a.date)
@@ -161,7 +164,18 @@ def main():
     for x in ['fonts', 'bottle_hd.png']: os.symlink(HERE / x, work / x)
     json.dump(lines, open(work / 'lines.json', 'w'))
     print('PLAN', json.dumps(dict(day=d, title=title, theme=cfg['theme']['name'], font=cfg['fonts'], hook=cfg['hook']['scene'], prob=cfg['prob']['scene'])), flush=True)
-    run([PY, str(HERE / 'tts.py'), 'lines.json', 'vo'], cwd=work)
+    voice = a.voice or VOICES[d % len(VOICES)]
+    vdir = Path(os.environ.get('VOICES_DIR', '/home/claude/apni-awaaz/affiliate-voices'))
+    cbpy = os.environ.get('CB_PY', '/home/claude/cbv/bin/python')
+    used = 'kokoro:am_michael'
+    if voice != 'kokoro' and (vdir / f'{voice}.wav').exists() and Path(cbpy).exists():
+        try:
+            run([cbpy, str(HERE / 'tts_cb.py'), 'lines.json', 'vo', str(vdir / f'{voice}.wav')], cwd=work); used = voice
+        except Exception as e:
+            print('CHATTERBOX FAILED, falling back to Kokoro:', e, flush=True)
+    if used.startswith('kokoro'):
+        run([PY, str(HERE / 'tts.py'), 'lines.json', 'vo'], cwd=work)
+    print('VOICE', used, flush=True)
     run(['ffmpeg', '-v', 'error', '-y', '-i', 'vo/voice_raw.wav', '-ar', '16000', '-ac', '1', 'vo/v16.wav'], cwd=work)
     run([PY, str(HERE / 'words.py')], cwd=work)
     words = json.load(open(work / 'vo/words.json'))
@@ -189,10 +203,10 @@ def main():
              '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', f'out/{name}'], cwd=work)
         outs[fmt] = str(work / 'out' / name)
         shutil.rmtree(work / f'sub_{fmt}', ignore_errors=True)
-    res = dict(date=a.date, title=title, theme=cfg['theme']['name'], file_9x16=outs['916'], file_16x9=outs['169'])
+    res = dict(date=a.date, title=title, voice=used, theme=cfg['theme']['name'], file_9x16=outs['916'], file_16x9=outs['169'])
     json.dump(res, open(work / 'result.json', 'w'), indent=1)
     with open(HERE / 'history.jsonl', 'a') as h:
-        h.write(json.dumps(dict(date=a.date, style=a.style, title=title, theme=cfg['theme']['name'], hook=cfg['hook']['line'], prob=cfg['prob']['line'], fog=cfg['fog']['line'], scenes=[s['line'] for s in cfg.get('scenes', [])])) + '\n')
+        h.write(json.dumps(dict(date=a.date, style=a.style, voice=used, title=title, theme=cfg['theme']['name'], hook=cfg['hook']['line'], prob=cfg['prob']['line'], fog=cfg['fog']['line'], scenes=[s['line'] for s in cfg.get('scenes', [])])) + '\n')
     print('RESULT', json.dumps(res))
 
 if __name__ == '__main__':
