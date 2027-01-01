@@ -1,5 +1,5 @@
 import sherpa_onnx, soundfile as sf, json, re, difflib
-d='/home/claude/models/sherpa-onnx-zipformer-en-2023-06-26/'
+d=__import__('os').environ.get('MODELS','/home/claude/models')+'/sherpa-onnx-zipformer-en-2023-06-26/'
 r=sherpa_onnx.OfflineRecognizer.from_transducer(encoder=d+'encoder-epoch-99-avg-1.int8.onnx',decoder=d+'decoder-epoch-99-avg-1.onnx',joiner=d+'joiner-epoch-99-avg-1.int8.onnx',tokens=d+'tokens.txt',num_threads=2)
 a,sr=sf.read('vo/v16.wav',dtype='float32')
 segs=json.load(open('vo/segments.json')); out=[]
