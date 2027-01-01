@@ -20,7 +20,7 @@ const io=p=>{p=cl(p);return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2},out=p=>1-Math.p
 function spring(u,f=2.2,z=0.62){if(u<=0)return 0;const w=2*Math.PI*f,wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*u)*(Math.cos(wd*u)+z*w/wd*Math.sin(wd*u));}
 const R=(a,b=0)=>{let x=Math.sin(a*12.9898+b*78.233)*43758.5453;return x-Math.floor(x);};
 const $=s=>document.querySelector(s);
-const TH=CFG.theme;const V169=.7,X169=1110,Y169=-240;const OR=TH.acc,NV=TH.ink,INK='#2A2230';
+const TH=CFG.theme;const V169=.55,X169=960-540*.55,Y169=232-350*.55;const OR=TH.acc,NV=TH.ink,INK='#2A2230';
 const RO=TH.dark?.25:1;
 const HFN={};function HK(code,t,u){if(!HFN[code])HFN[code]=new Function('t','u','H',code);
  try{return HFN[code](t,u,{spring,out,io,cl,lerp,mix,tint,qmark,cloud,R,wt,TH,INK,OR,ACC:TH.acc,DEEP:TH.ink,OK:TH.ok,W2:wt('keys',CFG.prob.w[1])})||'';}catch(e){console.log('HKERR',e);return '';}}
@@ -38,7 +38,7 @@ const S={hook:0,keys:wt('keys',CFG.prob.w[0])-.1,fog:wt('fog',CFG.fog.w0)-.12,ha
 /* ---------- text ---------- */
 const TX={};
 function txt(id,lines,css){if(!TX[id]){const e=document.createElement('div');e.className='t';e.style.cssText=css;
- e.innerHTML=lines.map(l=>`<span class="ln"><span style="${l[1]||''}">${l[0]}</span></span>`).join('');if(CFG.fmt==='169'){const m=e.style.top.match(/(\d+)px/);const tp=m?+m[1]:300;e.style.top=(225+tp*0.33)+'px';e.style.left='40px';e.style.width='1040px';e.style.whiteSpace='normal';e.style.transformOrigin='50% 0';}$('#hl').appendChild(e);TX[id]=e;}return TX[id];}
+ e.innerHTML=lines.map(l=>`<span class="ln"><span style="${l[1]||''}">${l[0]}</span></span>`).join('');if(CFG.fmt==='169'){const n=lines.length;e.style.top=(id==='t3'?128:(n>2?48:28))+'px';e.style.left='0px';e.style.width='1920px';e.style.whiteSpace='nowrap';e.style.lineHeight='1';e.style.transform='none';const fs=n>2?Math.min(60,1800/Math.max(1,lines.reduce((q,l)=>q+l[0].length,0)+4*(n-1))*1.9):Math.min(80,1800/Math.max(...lines.map(l=>l[0].length))*1.9);e.querySelectorAll('.ln>span').forEach(x=>{x.style.fontSize=fs+'px';});e.querySelectorAll('.ln').forEach(x=>{x.style.paddingBottom='10px';if(n>2){x.style.display='inline-block';x.style.padding='0 30px 10px';}});}$('#hl').appendChild(e);TX[id]=e;}return TX[id];}
 function showT(id,times,t1,t){const e=TX[id];const sp=e.querySelectorAll('.ln>span');
  const vis=t>=times[0]-.02&&t<t1+.35;e.style.opacity=vis?1:0;if(!vis)return;
  sp.forEach((s,i)=>{const p=out((t-times[i])/.42),q=io((t-t1)/.3);s.style.transform=`translateY(${(1-p)*140+q*-140}%) rotate(${(1-p)*3}deg)`;s.style.opacity=t<times[i]?0:1;});}
@@ -86,7 +86,7 @@ function ingIcon(i,t){
 
 /* ---------- scenes ---------- */
 function patW(t,c){const p=pat(t,c);return CFG.fmt==='169'?[-3240,-2160,-1080,0].map(dx=>`<g transform="translate(${dx} 0)">${p}</g>`).join(''):p;}
-function bg(c1,c2){if(CFG.fmt==='169'){const x0=-X169/V169,w=1920/V169;return `<defs><radialGradient id="bgG" gradientUnits="userSpaceOnUse" cx="${x0+w*.5}" cy="900" r="${w*.6}"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><rect x="${x0}" y="0" width="${w}" height="1920" fill="url(#bgG)"/>`;}return `<defs><radialGradient id="bgG" cx="50%" cy="42%" r="80%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#bgG)"/>`;}
+function bg(c1,c2){if(CFG.fmt==='169'){const x0=-X169/V169,w=1920/V169;return `<defs><radialGradient id="bgG" gradientUnits="userSpaceOnUse" cx="540" cy="${-Y169/V169+540/V169}" r="${w*.6}"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><rect x="${x0}" y="${-Y169/V169}" width="${w}" height="${1080/V169+10}" fill="url(#bgG)"/>`;}return `<defs><radialGradient id="bgG" cx="50%" cy="42%" r="80%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#bgG)"/>`;}
 function dots(t,c,op=.25){let g='';for(let k=0;k<26;k++){const x=R(k,1)*1080,y=(R(k,2)*1920-t*30*(1+R(k,3)))%1920;g+=`<circle cx="${x}" cy="${(y+1920)%1920}" r="${3+R(k,4)*6}" fill="${c}" opacity="${op}"/>`;}return g;}
 function bottle(x,y,w,op=1,rot=0){return `<g opacity="${op}" transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y+w*.47}" rx="${w*.36}" ry="${w*.05}" fill="#000" opacity=".14"/><image href="bottle_hd.png" x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}"/></g>`;}
 
