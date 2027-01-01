@@ -20,7 +20,7 @@ const io=p=>{p=cl(p);return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2},out=p=>1-Math.p
 function spring(u,f=2.2,z=0.62){if(u<=0)return 0;const w=2*Math.PI*f,wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*u)*(Math.cos(wd*u)+z*w/wd*Math.sin(wd*u));}
 const R=(a,b=0)=>{let x=Math.sin(a*12.9898+b*78.233)*43758.5453;return x-Math.floor(x);};
 const $=s=>document.querySelector(s);
-const TH=CFG.theme;const OR=TH.acc,NV=TH.ink,INK='#2A2230';
+const TH=CFG.theme;const V169=.7,X169=1110,Y169=-240;const OR=TH.acc,NV=TH.ink,INK='#2A2230';
 const RO=TH.dark?.25:1;
 const HFN={};function HK(code,t,u){if(!HFN[code])HFN[code]=new Function('t','u','H',code);
  try{return HFN[code](t,u,{spring,out,io,cl,lerp,mix,tint,qmark,cloud,R,wt,TH,INK,OR,ACC:TH.acc,DEEP:TH.ink,OK:TH.ok,W2:wt('keys',CFG.prob.w[1])})||'';}catch(e){console.log('HKERR',e);return '';}}
@@ -38,10 +38,10 @@ const S={hook:0,keys:wt('keys',CFG.prob.w[0])-.1,fog:wt('fog',CFG.fog.w0)-.12,ha
 /* ---------- text ---------- */
 const TX={};
 function txt(id,lines,css){if(!TX[id]){const e=document.createElement('div');e.className='t';e.style.cssText=css;
- e.innerHTML=lines.map(l=>`<span class="ln"><span style="${l[1]||''}">${l[0]}</span></span>`).join('');if(CFG.fmt==='169'){const m=e.style.top.match(/(\d+)px/);const tp=m?+m[1]:300;e.style.top=(225+tp*0.33)+'px';e.style.left='60px';e.style.width='1120px';e.style.whiteSpace='normal';e.style.transform='scale(1.1)';e.style.transformOrigin='50% 0';}$('#hl').appendChild(e);TX[id]=e;}return TX[id];}
+ e.innerHTML=lines.map(l=>`<span class="ln"><span style="${l[1]||''}">${l[0]}</span></span>`).join('');if(CFG.fmt==='169'){const m=e.style.top.match(/(\d+)px/);const tp=m?+m[1]:300;e.style.top=(225+tp*0.33)+'px';e.style.left='40px';e.style.width='1040px';e.style.whiteSpace='normal';e.style.transformOrigin='50% 0';}$('#hl').appendChild(e);TX[id]=e;}return TX[id];}
 function showT(id,times,t1,t){const e=TX[id];const sp=e.querySelectorAll('.ln>span');
  const vis=t>=times[0]-.02&&t<t1+.35;e.style.opacity=vis?1:0;if(!vis)return;
- sp.forEach((s,i)=>{const p=out((t-times[i])/.42),q=io((t-t1)/.3);s.style.transform=`translateY(${(1-p)*115+q*-115}%) rotate(${(1-p)*3}deg)`;s.style.opacity=t<times[i]?0:1;});}
+ sp.forEach((s,i)=>{const p=out((t-times[i])/.42),q=io((t-t1)/.3);s.style.transform=`translateY(${(1-p)*140+q*-140}%) rotate(${(1-p)*3}deg)`;s.style.opacity=t<times[i]?0:1;});}
 const PL={};
 function pill(id,html,css){if(!PL[id]){const e=document.createElement('div');e.className='pill';e.style.cssText=css;e.innerHTML=html;$('#px').appendChild(e);PL[id]=e;}return PL[id];}
 function showP(id,x,y,t0,t1,t){const e=PL[id];if(t<t0||t>t1+.3){e.style.opacity=0;return;}const p=spring(t-t0,2.3,.58),q=out((t-t1)/.3);e.style.opacity=1-q;e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${Math.max(0,p)*(1-q*.4)})`;}
@@ -85,7 +85,8 @@ function ingIcon(i,t){
 }
 
 /* ---------- scenes ---------- */
-function bg(c1,c2){return `<defs><radialGradient id="bgG" cx="50%" cy="42%" r="80%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#bgG)"/>`;}
+function patW(t,c){const p=pat(t,c);return CFG.fmt==='169'?[-3240,-2160,-1080,0].map(dx=>`<g transform="translate(${dx} 0)">${p}</g>`).join(''):p;}
+function bg(c1,c2){if(CFG.fmt==='169'){const x0=-X169/V169,w=1920/V169;return `<defs><radialGradient id="bgG" gradientUnits="userSpaceOnUse" cx="${x0+w*.5}" cy="900" r="${w*.6}"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><rect x="${x0}" y="0" width="${w}" height="1920" fill="url(#bgG)"/>`;}return `<defs><radialGradient id="bgG" cx="50%" cy="42%" r="80%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#bgG)"/>`;}
 function dots(t,c,op=.25){let g='';for(let k=0;k<26;k++){const x=R(k,1)*1080,y=(R(k,2)*1920-t*30*(1+R(k,3)))%1920;g+=`<circle cx="${x}" cy="${(y+1920)%1920}" r="${3+R(k,4)*6}" fill="${c}" opacity="${op}"/>`;}return g;}
 function bottle(x,y,w,op=1,rot=0){return `<g opacity="${op}" transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y+w*.47}" rx="${w*.36}" ry="${w*.05}" fill="#000" opacity=".14"/><image href="bottle_hd.png" x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}"/></g>`;}
 
@@ -95,8 +96,8 @@ window.seek=async function(t){
  let k=0;for(let i=0;i<sc.length;i++)if(t>=sc[i])k=i;
  const u=t-sc[k];
  if(k===0){
-  if(CFG.hook.code){g+=bg(TH.bgA,TH.bgB)+pat(t)+HK(CFG.hook.code,t,u);}
-  else if(CFG.hook.scene==='door'){g+=bg(TH.bgA,TH.bgB)+pat(t);
+  if(CFG.hook.code){g+=bg(TH.bgA,TH.bgB)+patW(t)+HK(CFG.hook.code,t,u);}
+  else if(CFG.hook.scene==='door'){g+=bg(TH.bgA,TH.bgB)+patW(t);
   // door
   g+=`<g transform="translate(540 1500)"><rect x="-230" y="-760" width="460" height="760" rx="14" fill="#E9D2B4" stroke="${INK}" stroke-width="8"/><rect x="-190" y="-720" width="380" height="720" fill="#FFF7EC"/><rect x="-190" y="-720" width="380" height="720" fill="#C99E73" transform="skewY(${-6*out(u/1)}) scale(${lerp(1,.35,out(u/1))} 1)" style="transform-origin:-190px 0"/><circle cx="${lerp(150,-120,out(u/1))}" cy="-360" r="12" fill="${INK}"/></g>`;
   g+=`<rect x="0" y="1500" width="1080" height="420" fill="${tint(TH.acc,.75)}"/>`;
@@ -104,7 +105,7 @@ window.seek=async function(t){
   const bp=spring(t-1.5,2,.6);if(bp>0)g+=`<g transform="translate(540 1050) scale(${bp})"><circle cx="-60" cy="250" r="22" fill="#fff" stroke="${INK}" stroke-width="6"/><circle cx="-20" cy="190" r="34" fill="#fff" stroke="${INK}" stroke-width="6"/><ellipse cx="0" cy="0" rx="230" ry="150" fill="#fff" stroke="${INK}" stroke-width="8"/>${[0,1,2,3,4,5,6,7].map(j=>{const a=j/8*Math.PI*2,op=((j/8-t*1.2)%1+1)%1;return `<circle cx="${Math.cos(a)*70}" cy="${Math.sin(a)*70}" r="16" fill="${OR}" opacity="${.2+.8*op}"/>`}).join('')}</g>`;
   [[230,820,1.8],[850,780,2.0],[860,1180,2.2]].forEach(([x,y,tt],i)=>{const p=spring(t-tt,2.4,.5);g+=qmark(x,y+Math.sin(t*3+i)*10,p*(i?0.8:1),cl((t-tt)/.1));});
  }
-  else if(CFG.hook.scene==='page'){g+=bg(TH.bgA,TH.bgB)+pat(t);
+  else if(CFG.hook.scene==='page'){g+=bg(TH.bgA,TH.bgB)+patW(t);
   const p=spring(u,1.8,.65);
   g+=`<g transform="translate(540 1150) scale(${p}) rotate(-3)"><rect x="-380" y="-470" width="760" height="940" rx="26" fill="#fff" stroke="#E9D2B4" stroke-width="6"/>`;
   for(let i=0;i<12;i++){const y=-390+i*68,w=560-(i%3)*90;g+=`<rect x="-300" y="${y}" width="${w}" height="20" rx="10" fill="${i===5?'#6B7280':'#D5D9DE'}"/>`;}
@@ -115,7 +116,7 @@ window.seek=async function(t){
   g+=`<text x="300" y="${-390+5*68+20}" font-family="B" font-weight="800" font-size="40" fill="${OR}">x${1+Math.floor(u*1.1)}</text></g>`;
   [[200,700,1.4],[880,760,1.7],[860,1650,2.0]].forEach(([x,y,tt],i)=>{const q=spring(t-tt,2.4,.5);g+=qmark(x,y+Math.sin(t*3+i)*10,q*(i?0.8:1),cl((t-tt)/.1));});
  }
-  else {g+=bg(TH.bgA,TH.bgB)+pat(t);
+  else {g+=bg(TH.bgA,TH.bgB)+patW(t);
   const p=spring(u,1.8,.65);
   g+=`<g transform="translate(540 1130) scale(${p}) rotate(${Math.sin(t*1.3)*2})"><rect x="-230" y="-440" width="460" height="880" rx="60" fill="${INK}"/><rect x="-205" y="-410" width="410" height="820" rx="40" fill="${tint(TH.acc,.88)}"/><rect x="-50" y="-400" width="100" height="22" rx="11" fill="${INK}"/>`;
   for(let i=0;i<12;i++){const cx=-135+(i%3)*135,cy=-300+Math.floor(i/3)*150,c=[TH.acc,TH.deep,TH.ok,'#F2C744'][i%4],pp=spring(u-.1-i*.04,2.4,.6);g+=`<rect x="${cx-45}" y="${cy-45}" width="${90*pp}" height="${90*pp}" rx="24" fill="${c}" opacity=".85"/>`;}
@@ -125,8 +126,8 @@ window.seek=async function(t){
  }
  }
  if(k===1){
-  if(CFG.prob.code){g+=bg(TH.bgA,TH.bgB)+pat(t)+HK(CFG.prob.code,t,u);}
-  else if(CFG.prob.scene==='keys'){g+=bg(TH.bgA,TH.bgB)+pat(t);
+  if(CFG.prob.code){g+=bg(TH.bgA,TH.bgB)+patW(t)+HK(CFG.prob.code,t,u);}
+  else if(CFG.prob.scene==='keys'){g+=bg(TH.bgA,TH.bgB)+patW(t);
   const p=spring(u,2,.6);
   g+=`<g transform="translate(540 980) scale(${p})"><rect x="-360" y="-200" width="720" height="400" rx="40" fill="#fff" stroke="#F2D4B2" stroke-width="6"/>
    <g transform="translate(-170 0) rotate(${Math.sin(t*3)*10})"><circle cx="0" cy="-40" r="56" fill="none" stroke="#C9A227" stroke-width="18"/><rect x="-12" y="10" width="24" height="140" rx="10" fill="#D4AF37"/><rect x="10" y="90" width="34" height="18" fill="#D4AF37"/><rect x="10" y="125" width="24" height="18" fill="#D4AF37"/></g>
@@ -134,7 +135,7 @@ window.seek=async function(t){
   const t2=wt('keys',CFG.prob.w[1]),p2=spring(t-t2,2,.6);
   g+=`<g transform="translate(540 1480) scale(${p2})"><rect x="-330" y="-170" width="660" height="340" rx="34" fill="#D9452B"/><text x="0" y="-95" text-anchor="middle" font-family="B" font-weight="800" font-size="64" fill="#fff">HELLO</text><text x="0" y="-40" text-anchor="middle" font-family="B" font-weight="500" font-size="34" fill="#fff">my name is</text><rect x="-290" y="-5" width="580" height="150" rx="16" fill="#fff"/><rect x="-14" y="30" width="8" height="80" fill="${INK}" opacity="${(t*2.2)%1<.5?1:0}"/>${qmark(180,70,.7*spring(t-t2-.4,2.4,.5),1)}</g>`;
  }
-  else {g+=bg(TH.bgA,TH.bgB)+pat(t);
+  else {g+=bg(TH.bgA,TH.bgB)+patW(t);
   const p=spring(u,2,.6);
   g+=`<g transform="translate(540 980) scale(${p})"><rect x="-330" y="-210" width="660" height="400" rx="26" fill="${NV}"/><rect x="-305" y="-185" width="610" height="350" rx="10" fill="#EEF2F6"/><path d="M-400 190 h800 l-40 50 h-720z" fill="#C9D1DA"/>`;
   ['Email','Report','Call','Slides'].forEach((n,i)=>{const tp=spring(u-.25-i*.3,2.4,.55);g+=`<g transform="translate(${-180+(i%2)*330} ${-110+Math.floor(i/2)*150}) scale(${tp})"><rect x="-125" y="-50" width="250" height="100" rx="18" fill="#fff" stroke="${['#D9452B',OR,TH.ok,NV][i]}" stroke-width="6"/><circle cx="-85" cy="0" r="20" fill="${['#D9452B',OR,TH.ok,NV][i]}"/><text x="-50" y="12" font-family="B" font-weight="700" font-size="34" fill="${INK}">${n}</text></g>`;});
@@ -160,20 +161,20 @@ window.seek=async function(t){
   const p=spring(u,1.6,.6);g+=`<circle cx="540" cy="900" r="${380*p}" fill="#fff" opacity=".55"/>`+bottle(540,lerp(1400,900,p),860*Math.max(.01,p));
   const tp=spring(t-wt('tab','tablet'),2.3,.55);g+=`<g transform="translate(840 1280) scale(${tp}) rotate(-20)"><rect x="-80" y="-36" width="160" height="72" rx="36" fill="#fff" stroke="${OR}" stroke-width="7"/><path d="M0 -36 v72" stroke="${OR}" stroke-width="5"/></g>`;
  }
- if(k===5){g+=bg(TH.bgA,TH.bgB)+pat(t);
+ if(k===5){g+=bg(TH.bgA,TH.bgB)+patW(t);
   g+=bottle(540,lerp(900,620,io(u/.6)),lerp(860,460,io(u/.6)));
   const names=['saffron','olive','ceylon','sicilian'],pos=[[290,1250],[790,1250],[290,1650],[790,1650]];
   names.forEach((n,i)=>{const tt=wt('ing',n),p=spring(t-tt+.05,2,.6);if(p<=0)return;const [x,y]=pos[i];
    g+=`<g transform="translate(${x} ${y}) scale(${p})"><rect x="-225" y="-190" width="450" height="380" rx="40" fill="#fff" stroke="#F2D4B2" stroke-width="5"/><g transform="translate(0 -40) rotate(${Math.sin(t*2+i)*4})">${ingIcon(i,t)}</g></g>`;});
  }
- if(k===6){g+=bg(TH.bgA,TH.bgB)+pat(t);
+ if(k===6){g+=bg(TH.bgA,TH.bgB)+patW(t);
   g+=bottle(540,620,460);
   const ws=['memory','focus','clarity'],cols=[TH.acc,TH.ink,TH.ok];
   ws.forEach((w,i)=>{const tt=wt('sup',w),p=spring(t-tt+.05,2,.6);if(p<=0)return;const y=1060+i*230;
    g+=`<g transform="translate(540 ${y}) scale(${p})"><rect x="-380" y="-90" width="760" height="180" rx="90" fill="#fff" stroke="${cols[i]}" stroke-width="8"/><circle cx="-290" cy="0" r="62" fill="${cols[i]}"/>
    ${i===0?`<path d="M-320 0 q -6 -30 22 -34 q 20 -18 40 4 q 24 8 14 32 q 6 26 -22 28 q -20 12 -36 0 q -24 2 -18 -30z" fill="#fff"/>`:i===1?`<circle cx="-290" cy="0" r="38" fill="none" stroke="#fff" stroke-width="9"/><circle cx="-290" cy="0" r="14" fill="#fff"/>`:`<path d="M-290 -40 L-278 -12 L-250 0 L-278 12 L-290 40 L-302 12 L-330 0 L-302 -12Z" fill="#fff"/>`}</g>`;});
  }
- if(k===7){g+=bg(TH.okA,TH.okB)+pat(t,TH.ok);
+ if(k===7){g+=bg(TH.okA,TH.okB)+patW(t,TH.ok);
   const ws=[['non',0],['stimulant',0],['habit',0]];
   [[540,700],[300,1200],[780,1200]].forEach(([x,y],i)=>{const tt=wt('clean',ws[i][0]),p=spring(t-tt+.05,2,.55);if(p<=0)return;
    g+=`<g transform="translate(${x} ${y}) scale(${p*(i?1:1.15)}) rotate(${(1-cl(t-tt))*-20})"><circle r="190" fill="#fff" stroke="${TH.ok}" stroke-width="10"/><circle r="165" fill="none" stroke="${TH.ok}" stroke-width="3" stroke-dasharray="10 10"/>
@@ -186,7 +187,7 @@ window.seek=async function(t){
    g+=`<g transform="translate(540 1000) scale(${p}) rotate(${Math.sin(t)*2})" opacity="${cl((t-tt)/.1)}"><path d="M-200 220 L-260 520 L-170 470 L-120 560 L-60 260Z M200 220 L260 520 L170 470 L120 560 L60 260Z" fill="#C0392B"/><polygon points="${pts}" fill="#D4A017"/><circle r="270" fill="#F2C744"/><circle r="240" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 12"/>
    <text y="-10" text-anchor="middle" font-family="B" font-weight="800" font-size="200" fill="${NV}">60</text><text y="70" text-anchor="middle" font-family="B" font-weight="800" font-size="54" fill="${NV}">DAY</text><text y="140" text-anchor="middle" font-family="B" font-weight="700" font-size="34" fill="${NV}">MONEY-BACK</text></g>`;}
  }
- if(k===9){g+=bg(TH.bgA,TH.warmB)+pat(t);
+ if(k===9){g+=bg(TH.bgA,TH.warmB)+patW(t);
   for(let j=0;j<16;j++){const a=j/16*Math.PI*2+t*.2;g+=`<path d="M540 800 L ${540+Math.cos(a)*1500} ${800+Math.sin(a)*1500} L ${540+Math.cos(a+.1)*1500} ${800+Math.sin(a+.1)*1500}Z" fill="#fff" opacity="${.35*RO}"/>`;}
   g+=bottle(540,800,lerp(500,780,spring(u,1.6,.6)));
   const tc=wt('cta','check')+.1;if(t>tc){const d=t-tc,ring=(d%1.2)/1.2;g+=`<circle cx="770" cy="1540" r="${30+ring*120}" fill="none" stroke="${OR}" stroke-width="8" opacity="${1-ring}"/>`;
@@ -195,7 +196,7 @@ window.seek=async function(t){
  }
  // flood transition
  const fl=[S.keys,S.fog,S.tab,S.clean,S.guar,S.cta];
- fl.forEach(ft=>{const d=t-ft+.3;if(d>0&&d<.6){const p=d<.3?out(d/.3):1-io((d-.3)/.3);g+=`<circle cx="1080" cy="1920" r="${p*2250}" fill="${OR}"/>`;}});
+ fl.forEach(ft=>{const d=t-ft+.3;if(d>0&&d<.6){const p=d<.3?out(d/.3):1-io((d-.3)/.3);g+=`<circle cx="1080" cy="1920" r="${p*2250}" fill="${OR}" transform="${CFG.fmt==='169'?'translate(-2200 -1500) scale(1.9)':''}"/>`;}});
  $('#g').innerHTML=g;
  // text
  showT('t1',[wt('hook',CFG.hook.w[0]),wt('hook',CFG.hook.w[1])],S.keys-.3,t);
@@ -220,8 +221,7 @@ const H1=`font-family:H;font-size:${TH.hsize||104}px;line-height:1.05;color:${TH
  document.head.appendChild(st);
  const stg=$('#stage'),sc=$('#scene');
  if(CFG.fmt==='169'){stg.style.width='1920px';stg.style.height='1080px';stg.style.background=`radial-gradient(circle at 30% 40%, ${TH.bgA}, ${TH.bgB})`;
-  sc.style.transform='translate(1250px,60px) scale(.5)';sc.style.borderRadius='72px';sc.style.boxShadow='0 40px 90px rgba(0,0,0,.25)';
-  const dec=document.createElement('div');dec.style.cssText=`position:absolute;left:-180px;bottom:-260px;width:760px;height:760px;border-radius:50%;background:${TH.acc};opacity:.10`;stg.insertBefore(dec,sc);
+  sc.style.transform=`translate(${X169}px,${Y169}px) scale(${V169})`;sc.style.overflow='visible';$('#g').setAttribute('overflow','visible');$('#g').style.overflow='visible';stg.style.overflow='hidden';const hl=$('#hl');stg.appendChild(hl);
  } else {stg.style.width='1080px';stg.style.height='1920px';}
 })();
 document.fonts.ready.then(()=>{
